@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOYAGER // ATELIER — Curated Luxury Journeys &amp; Bespoke Expeditions</title>
+  <meta name="description" content="Editorial luxury travel agency offering curated expeditions, bespoke itineraries, mood-matched escapes, and live concierge booking." />
+
+  <!-- Google Fonts: Cormorant Garamond for editorial serif headings + Inter for crisp UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {LK
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            ivory: '#F3EFE8',
+            ink: '#111827',
+            slateInk: '#374151',
+            mutedInk: '#6B7280',
+            terracotta: '#C85A32',
+            terracottaDark: '#A64623',
+            amberAccent: '#D97706',
+            hairline: '#E7E2D8',
+            forestDeep: '#1E2D24'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 12px 32px -12px rgba(17, 24, 39, 0.08)',
+            floating: '0 24px 48px -14px rgba(17, 24, 39, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Editorial typography & subtle custom animations */
+    body {
+      background-color: #FAF8F5;
+      color: #111827;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    @keyframes slowKenBurns {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+      }
+      100% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+    }
+
+    .animate-ken-burns {
+      animation: slowKenBurns 26s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B6ADA0;
+    }
+
+    /* Accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-ink antialiased selection:bg-terracotta/15 selection:text-terracotta">
+
+  <!-- Toast / Notification Banner (replaces native alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none" aria-live="polite"></div>
+
+  <!-- Sticky Glassmorphic Top Navbar -->
+  <header id="site-header" class="sticky top-0 z-40 w-full backdrop-blur-md bg-alabaster/85 border-b border-hairline transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5 gap-4">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group shrink-0" aria-label="VOYAGER ATELIER Home">
+          <span class="w-9 h-9 rounded-full bg-ink text-alabaster flex items-center justify-center font-editorial italic text-xl font-semibold group-hover:bg-terracotta transition-colors">
+            V
+          </span>
+          <div class="flex flex-col leading-none">
+            <span class="font-editorial font-bold text-lg sm:text-xl tracking-wide text-ink">
+              VOYAGER <span class="text-terracotta font-semibold">//</span> ATELIER
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-mutedInk hidden sm:block mt-0.5">
+              Bespoke Expeditions
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slateInk" aria-label="Main Navigation">
+          <a href="#journeys" class="hover:text-terracotta transition-colors py-1">Journeys</a>
+          <a href="#matcher" class="hover:text-terracotta transition-colors py-1">Mood Matcher</a>
+          <a href="#stories" class="hover:text-terracotta transition-colors py-1">Journal</a>
+          <a href="#testimonials" class="hover:text-terracotta transition-colors py-1">Dispatches</a>
+          <a href="#faq" class="hover:text-terracotta transition-colors py-1">FAQ</a>
+        </nav>
+
+        <!-- Right Controls: Currency Switcher, Saved Trip Drawer Trigger, Mobile Menu Trigger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Currency Switcher -->
+          <div class="flex items-center bg-ivory border border-hairline rounded-full p-0.5" role="group" aria-label="Currency Switcher">
+            <button type="button" data-currency="USD" class="currency-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer">
+              USD $
+            </button>
+            <button type="button" data-currency="EUR" class="currency-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer">
+              EUR €
+            </button>
+            <button type="button" data-currency="BDT" class="currency-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer">
+              BDT ৳
+            </button>
+          </div>
+
+          <!-- Saved Trip Drawer Button -->
+          <button
+            type="button"
+            id="open-trip-drawer-btn"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-ink text-alabaster hover:bg-terracotta transition-colors text-xs sm:text-sm font-medium shadow-sm cursor-pointer"
+            aria-label="Open Saved Trip Itinerary Drawer"
+          >
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">My Trip</span>
+            <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-terracotta text-white text-[11px] font-bold">
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button
+            type="button"
+            id="mobile-menu-open-btn"
+            class="lg:hidden p-2.5 rounded-full border border-hairline bg-ivory text-ink hover:border-terracotta hover:text-terracotta transition-colors cursor-pointer"
+            aria-label="Open Navigation Menu"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/50 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 w-full max-w-xs bg-alabaster border-l border-hairline shadow-floating p-6 flex flex-col justify-between z-10">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-hairline">
+          <span class="font-editorial font-bold text-xl text-ink">VOYAGER // ATELIER</span>
+          <button type="button" id="mobile-menu-close-btn" class="p-2 rounded-full border border-hairline hover:bg-ivory text-ink cursor-pointer" aria-label="Close Menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-4 text-base font-medium text-slateInk">
+          <a href="#journeys" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-terracotta transition-colors">Curated Journeys</a>
+          <a href="#matcher" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-terracotta transition-colors">Destination Mood Matcher</a>
+          <a href="#stories" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-terracotta transition-colors">Travel Journal</a>
+          <a href="#testimonials" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-terracotta transition-colors">Voyager Dispatches</a>
+          <a href="#faq" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-terracotta transition-colors">Frequently Asked Questions</a>
+        </nav>
+      </div>
+      <div class="pt-5 border-t border-hairline text-xs text-mutedInk space-y-1">
+        <p class="font-semibold text-ink">Private Concierge Desk</p>
+        <p>concierge@voyageratelier.com</p>
+        <p>24/7 Global Expedition Support</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section with Animated Backdrop & Interactive Search Bar -->
+    <section class="relative overflow-hidden border-b border-hairline">
+      <!-- Subtle Animated Travel Backdrop -->
+      <div class="absolute inset-0 z-0 pointer-events-none">
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85"
+          alt="Serene alpine valley and golden light at dusk"
+          onerror="this.src='https://placehold.co/1920x900/1E2D24/FAF8F5?text=VOYAGER+ATELIER'"
+          class="w-full h-full object-cover animate-ken-burns opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-alabaster/80 via-alabaster/75 to-alabaster"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory border border-hairline text-xs font-medium text-slateInk mb-5 shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span>Autumn / Winter 2026–2027 Curated Releases</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.06] tracking-tight text-ink">
+            Journeys crafted for those who <span class="italic font-normal text-terracotta">linger</span> past the postcard.
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slateInk max-w-2xl mx-auto leading-relaxed">
+            Small-group architectural retreats, private coastal charters, and high-altitude expeditions designed with local historians, naturalists, and master hosts.
+          </p>
+        </div>
+
+        <!-- Interactive Trip Search & Filter Bar -->
+        <form id="hero-search-form" class="mt-9 sm:mt-11 bg-white/95 backdrop-blur-md border border-hairline rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-floating max-w-5xl mx-auto" aria-label="Search and filter journeys">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+            <!-- Destination / Keyword Search -->
+            <div class="lg:col-span-4">
+              <label for="search-destination" class="block text-[11px] font-semibold uppercase tracking-wider text-mutedInk mb-1.5">
+                Destination or Region
+              </label>
+              <div class="relative">
+                <i data-lucide="map-pin" class="w-4 h-4 text-terracotta absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                  type="text"
+                  id="search-destination"
+                  placeholder="Amalfi, Kyoto, Patagonia, Sylhet..."
+                  class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-ink placeholder:text-mutedInk/70 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Travel Style -->
+            <div class="lg:col-span-3">
+              <label for="filter-style" class="block text-[11px] font-semibold uppercase tracking-wider text-mutedInk mb-1.5">
+                Travel Style
+              </label>
+              <div class="relative">
+                <select
+                  id="filter-style"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition-all cursor-pointer"
+                >
+                  <option value="All">All Styles</option>
+                  <option value="Luxury">Luxury</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Honeymoon">Honeymoon</option>
+                  <option value="Eco">Eco &amp; Sanctuary</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Duration -->
+            <div class="lg:col-span-2">
+              <label for="filter-duration" class="block text-[11px] font-semibold uppercase tracking-wider text-mutedInk mb-1.5">
+                Duration
+              </label>
+              <select
+                id="filter-duration"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition-all cursor-pointer"
+              >
+                <option value="Any">Any Length</option>
+                <option value="short">5–7 Days</option>
+                <option value="medium">8–10 Days</option>
+                <option value="long">11+ Days</option>
+              </select>
+            </div>
+
+            <!-- Travelers Count -->
+            <div class="lg:col-span-1">
+              <label for="filter-travelers" class="block text-[11px] font-semibold uppercase tracking-wider text-mutedInk mb-1.5">
+                Guests
+              </label>
+              <input
+                type="number"
+                id="filter-travelers"
+                min="1"
+                max="16"
+                value="2"
+                class="w-full px-2.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-ink text-center focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition-all"
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="lg:col-span-2">
+              <button
+                type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+              >
+                <i data-lucide="search" class="w-4 h-4"></i>
+                <span>Explore</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Quick Value Strip -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm text-slateInk">
+          <span class="inline-flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-terracotta"></i>
+            ATOL &amp; Global Partner Protected
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i>
+            Hand-Vetted Boutique Properties
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4 text-terracotta"></i>
+            Private Field Specialists
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Curated Travel Packages & Destinations Grid -->
+    <section id="journeys" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">
+            The Curated Collection
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink leading-tight">
+            Signature Voyages &amp; Escapes
+          </h2>
+        </div>
+
+        <div class="flex items-center justify-between md:justify-end gap-4">
+          <p id="results-counter" class="text-sm text-mutedInk font-medium">
+            Showing 8 journeys
+          </p>
+          <button
+            type="button"
+            id="reset-filters-btn"
+            class="hidden text-xs font-semibold text-terracotta hover:text-terracottaDark underline underline-offset-4 cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-8 border-b border-hairline" role="tablist" aria-label="Journey Categories">
+        <button type="button" role="tab" aria-selected="true" data-category="All" class="category-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer">
+          All Voyages
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="Coastal & Islands" class="category-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer">
+          Coastal &amp; Islands
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="Mountain & Trekking" class="category-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer">
+          Mountain &amp; Trekking
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="Cultural & Heritage" class="category-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer">
+          Cultural &amp; Heritage
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="Luxury Retreats" class="category-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer">
+          Luxury Retreats
+        </button>
+      </div>
+
+      <!-- Packages Grid -->
+      <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"></div>
+
+      <!-- Empty State when no packages match -->
+      <div id="empty-packages-state" class="hidden text-center py-16 px-6 rounded-3xl bg-ivory border border-hairline mt-6">
+        <div class="w-12 h-12 rounded-full bg-white border border-hairline flex items-center justify-center mx-auto mb-4 text-terracotta">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-editorial text-2xl font-semibold text-ink">No matching journeys found</h3>
+        <p class="text-sm text-mutedInk mt-1.5 max-w-md mx-auto">
+          Try clearing a filter or searching a broader destination, or let our Mood Matcher curate an escape for you.
+        </p>
+        <button
+          type="button"
+          id="empty-reset-btn"
+          class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-alabaster hover:bg-terracotta text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+        >
+          Show All Voyages
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Destination Mood / Quiz Matcher -->
+    <section id="matcher" class="py-16 sm:py-24 bg-ivory border-y border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">
+            Bespoke Matchmaker
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink">
+            Find Your Next Escape
+          </h2>
+          <p class="text-sm sm:text-base text-slateInk mt-3">
+            Answer three quick questions on your desired atmosphere, pace, and investment tier to uncover journeys tailored to your rhythm.
+          </p>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-3xl p-6 sm:p-10 shadow-editorial">
+          <!-- Step Progress Indicator -->
+          <div class="flex items-center justify-between gap-2 mb-8">
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span id="step-pill-1" class="w-7 h-7 rounded-full bg-terracotta text-white flex items-center justify-center">1</span>
+              <span class="hidden sm:inline text-ink">Vibe</span>
+            </div>
+            <div class="h-px flex-1 bg-hairline"></div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span id="step-pill-2" class="w-7 h-7 rounded-full bg-ivory border border-hairline text-mutedInk flex items-center justify-center">2</span>
+              <span class="hidden sm:inline text-mutedInk" id="step-label-2">Pace</span>
+            </div>
+            <div class="h-px flex-1 bg-hairline"></div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span id="step-pill-3" class="w-7 h-7 rounded-full bg-ivory border border-hairline text-mutedInk flex items-center justify-center">3</span>
+              <span class="hidden sm:inline text-mutedInk" id="step-label-3">Budget Tier</span>
+            </div>
+          </div>
+
+          <!-- Step 1: Vibe -->
+          <div id="quiz-step-1" class="quiz-step space-y-5">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
+              1. Which landscape stirs your curiosity most right now?
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <button type="button" data-quiz-vibe="Coastal & Islands" class="quiz-option-vibe text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <i data-lucide="waves" class="w-6 h-6 text-terracotta mb-3"></i>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Sea &amp; Horizon</p>
+                <p class="text-xs text-mutedInk mt-1">Sun-drenched coves, private boats, and cliffside terraces.</p>
+              </button>
+              <button type="button" data-quiz-vibe="Mountain & Trekking" class="quiz-option-vibe text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <i data-lucide="mountain" class="w-6 h-6 text-terracotta mb-3"></i>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Alpine &amp; Wild</p>
+                <p class="text-xs text-mutedInk mt-1">Crisp ridgelines, glacial valleys, and restorative solitude.</p>
+              </button>
+              <button type="button" data-quiz-vibe="Cultural & Heritage" class="quiz-option-vibe text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <i data-lucide="landmark" class="w-6 h-6 text-terracotta mb-3"></i>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Living Heritage</p>
+                <p class="text-xs text-mutedInk mt-1">Ancient courtyards, artisan guilds, and slow gastronomy.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Pace -->
+          <div id="quiz-step-2" class="quiz-step hidden space-y-5">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
+              2. What daily cadence feels most restorative?
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <button type="button" data-quiz-pace="unhurried" class="quiz-option-pace text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <i data-lucide="sun" class="w-6 h-6 text-terracotta mb-3"></i>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Unhurried &amp; Poetic</p>
+                <p class="text-xs text-mutedInk mt-1">Long mornings, spa rituals, and lingering dinners.</p>
+              </button>
+              <button type="button" data-quiz-pace="balanced" class="quiz-option-pace text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <i data-lucide="compass" class="w-6 h-6 text-terracotta mb-3"></i>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Curated &amp; Balanced</p>
+                <p class="text-xs text-mutedInk mt-1">Guided discoveries paired with open afternoon freedom.</p>
+              </button>
+              <button type="button" data-quiz-pace="active" class="quiz-option-pace text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <i data-lucide="footprints" class="w-6 h-6 text-terracotta mb-3"></i>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Active &amp; Immersive</p>
+                <p class="text-xs text-mutedInk mt-1">Trail days, dawn departures, and elemental immersion.</p>
+              </button>
+            </div>
+            <div class="pt-2">
+              <button type="button" id="quiz-back-1" class="text-xs font-semibold text-mutedInk hover:text-ink inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Vibe
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Budget Tier -->
+          <div id="quiz-step-3" class="quiz-step hidden space-y-5">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
+              3. Which investment tier per guest aligns with your plans?
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <button type="button" data-quiz-tier="accessible" class="quiz-option-tier text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mb-1">Tier I</p>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Boutique Essential</p>
+                <p class="text-xs text-mutedInk mt-1">Up to <span class="quiz-price-cap" data-usd-cap="3600">$3,600</span> per guest with handpicked stays.</p>
+              </button>
+              <button type="button" data-quiz-tier="signature" class="quiz-option-tier text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mb-1">Tier II</p>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Atelier Signature</p>
+                <p class="text-xs text-mutedInk mt-1"><span class="quiz-price-cap" data-usd-cap="3600">$3,600</span> – <span class="quiz-price-cap" data-usd-cap="5500">$5,500</span> per guest with private guides.</p>
+              </button>
+              <button type="button" data-quiz-tier="ultra" class="quiz-option-tier text-left p-5 rounded-2xl border border-hairline bg-alabaster hover:border-terracotta hover:bg-white transition-all cursor-pointer group">
+                <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mb-1">Tier III</p>
+                <p class="font-semibold text-ink group-hover:text-terracotta transition-colors">Sovereign &amp; Suite</p>
+                <p class="text-xs text-mutedInk mt-1">Flagship suites, private charters &amp; rare access.</p>
+              </button>
+            </div>
+            <div class="pt-2">
+              <button type="button" id="quiz-back-2" class="text-xs font-semibold text-mutedInk hover:text-ink inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Pace
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Results -->
+          <div id="quiz-results" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hairline pb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Tailored Matches</span>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink mt-0.5">
+                  Recommended for Your Escape
+                </h3>
+              </div>
+              <button type="button" id="quiz-restart-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:text-terracotta px-4 py-2 rounded-full border border-hairline bg-alabaster transition-colors cursor-pointer self-start sm:self-auto">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Retake Matcher
+              </button>
+            </div>
+            <div id="quiz-matches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Travel Journal / Stories Section -->
+    <section id="stories" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">
+            Field Notes &amp; Essays
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink">
+            The Voyager Journal
+          </h2>
+        </div>
+        <p class="text-sm text-mutedInk max-w-md">
+          Essays, seasonal dispatches, and architectural notes from our destination directors.
+        </p>
+      </div>
+
+      <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- 5. Testimonials Section -->
+    <section id="testimonials" class="py-16 sm:py-24 bg-ivory border-y border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">
+            Voyager Dispatches
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink">
+            Words From the Road
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+          <article class="bg-white border border-hairline rounded-3xl p-7 shadow-editorial flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amberAccent mb-4" aria-label="5 out of 5 stars">
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+              </div>
+              <p class="font-editorial italic text-xl text-ink leading-relaxed">
+                “From a private wooden launch in Ravello to a quiet ceramicist’s studio in Kyoto, every transition felt effortless without ever feeling scripted.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-ink">Clara &amp; Henrik Lindholm</p>
+                <p class="text-xs text-mutedInk">Amalfi &amp; Tyrrhenian Odyssey</p>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-alabaster border border-hairline text-slateInk">Verified</span>
+            </div>
+          </article>
+
+          <article class="bg-white border border-hairline rounded-3xl p-7 shadow-editorial flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amberAccent mb-4" aria-label="5 out of 5 stars">
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+              </div>
+              <p class="font-editorial italic text-xl text-ink leading-relaxed">
+                “Our Patagonia expedition balanced demanding granite ridge walks with warm fireside dining and an extraordinary glaciologist guide.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-ink">Tariq Rahman</p>
+                <p class="text-xs text-mutedInk">Patagonia Granite &amp; Ice</p>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-alabaster border border-hairline text-slateInk">Verified</span>
+            </div>
+          </article>
+
+          <article class="bg-white border border-hairline rounded-3xl p-7 shadow-editorial flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amberAccent mb-4" aria-label="5 out of 5 stars">
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amberAccent"></i>
+              </div>
+              <p class="font-editorial italic text-xl text-ink leading-relaxed">
+                “The Mood Matcher steered us toward a misty tea-estate sanctuary we would never have discovered alone. Pure calm from day one.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-ink">Nadia Chowdhury</p>
+                <p class="text-xs text-mutedInk">Sylhet Tea &amp; Swamp Sanctuary</p>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-alabaster border border-hairline text-slateInk">Verified</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ Accordion & Newsletter Section -->
+    <section id="faq" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left: FAQ Accordion -->
+        <div class="lg:col-span-7">
+          <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">
+            Essential Answers
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mb-6">
+            Frequently Asked Questions
+          </h2>
+
+          <div id="faq-accordion" class="space-y-3.5">
+            <div class="accordion-item bg-white border border-hairline rounded-2xl px-5 py-1" data-open="true">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between gap-4 text-left font-medium text-ink hover:text-terracotta transition-colors cursor-pointer" aria-expanded="true">
+                <span>How are VOYAGER // ATELIER itineraries customized?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-mutedInk accordion-chevron shrink-0"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner pb-4 text-sm text-slateInk leading-relaxed">
+                  Every journey begins with a curated blueprint that can be tailored in suite tier, travel pace, private transfers, or special celebrations. You can also save multiple journeys to your trip drawer and request a custom concierge quote anytime.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-white border border-hairline rounded-2xl px-5 py-1" data-open="false">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between gap-4 text-left font-medium text-ink hover:text-terracotta transition-colors cursor-pointer" aria-expanded="false">
+                <span>What is typically included in the per-person voyage price?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-mutedInk accordion-chevron shrink-0"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner pb-4 text-sm text-slateInk leading-relaxed">
+                  All curated voyages include hand-vetted accommodations, daily breakfast and featured tasting meals, private or small-group field specialists, curated excursions, and regional transfers. Upgrading to Signature or Royal Suite tiers unlocks elevated suites and private charters.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-white border border-hairline rounded-2xl px-5 py-1" data-open="false">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between gap-4 text-left font-medium text-ink hover:text-terracotta transition-colors cursor-pointer" aria-expanded="false">
+                <span>How do live currency conversions work across the site?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-mutedInk accordion-chevron shrink-0"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner pb-4 text-sm text-slateInk leading-relaxed">
+                  Use the currency selector in the top bar to switch seamlessly between USD ($), EUR (€), and BDT (৳). All package cards, itinerary suite calculators, budget matchers, and saved trip estimates recalculate immediately.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-white border border-hairline rounded-2xl px-5 py-1" data-open="false">
+              <button type="button" class="accordion-trigger w-full py-4 flex items-center justify-between gap-4 text-left font-medium text-ink hover:text-terracotta transition-colors cursor-pointer" aria-expanded="false">
+                <span>Can I review my past reservations and saved escapes on this device?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-mutedInk accordion-chevron shrink-0"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner pb-4 text-sm text-slateInk leading-relaxed">
+                  Yes. Saved voyages, custom trip notes, and instant booking confirmations (with generated reference codes such as VYG-2026-XXXX) persist automatically in your browser’s local storage.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Newsletter Subscription Card -->
+        <div id="newsletter" class="lg:col-span-5 bg-forestDeep text-alabaster rounded-3xl p-7 sm:p-9 shadow-floating">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-amberAccent mb-3">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i> Private Dispatch
+          </span>
+          <h3 class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">
+            Seasonal releases before they open publicly.
+          </h3>
+          <p class="text-sm text-alabaster/80 mt-3 leading-relaxed">
+            Receive monthly notes on newly opened sanctuaries, charter dates, and off-calendar cultural gatherings.
+          </p>
+
+          <form id="newsletter-form" class="mt-6 space-y-3.5">
+            <div>
+              <label for="newsletter-name" class="sr-only">Your Name</label>
+              <input
+                type="text"
+                id="newsletter-name"
+                required
+                placeholder="Your name"
+                class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-alabaster/55 focus:outline-none focus:border-amberAccent transition-all"
+              />
+            </div>
+            <div>
+              <label for="newsletter-email" class="sr-only">Email Address</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                required
+                placeholder="you@domain.com"
+                class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-alabaster/55 focus:outline-none focus:border-amberAccent transition-all"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full py-3 px-5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition-colors cursor-pointer"
+            >
+              Join the Dispatch
+            </button>
+          </form>
+
+          <div id="newsletter-confirmation" class="hidden mt-5 p-4 rounded-2xl bg-white/10 border border-white/15 text-sm text-alabaster">
+            <p class="font-semibold text-amberAccent">You’re on the dispatch list.</p>
+            <p id="newsletter-confirm-detail" class="text-xs text-alabaster/80 mt-1"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Host-Ready Footer -->
+  <footer class="bg-ink text-alabaster border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand Column -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-terracotta text-white flex items-center justify-center font-editorial italic text-xl font-semibold">
+              V
+            </span>
+            <span class="font-editorial font-bold text-xl tracking-wide">
+              VOYAGER // ATELIER
+            </span>
+          </div>
+          <p class="text-xs text-alabaster/70 leading-relaxed">
+            An editorial travel atelier curating slow, deeply researched journeys across coastlines, mountain ranges, and historic capitals.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-alabaster/50 mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-alabaster/80">
+            <li><a href="#journeys" class="hover:text-terracotta transition-colors">Curated Voyages</a></li>
+            <li><a href="#matcher" class="hover:text-terracotta transition-colors">Mood Matcher</a></li>
+            <li><a href="#stories" class="hover:text-terracotta transition-colors">Travel Journal</a></li>
+            <li><a href="#faq" class="hover:text-terracotta transition-colors">FAQ &amp; Policies</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-alabaster/50 mb-4">Concierge Desk</h4>
+          <ul class="space-y-2.5 text-sm text-alabaster/80">
+            <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-terracotta"></i> concierge@voyageratelier.com</li>
+            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-terracotta"></i> +1 (212) 555-0194</li>
+            <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i> Mercer St, New York &bull; Dhaka</li>
+          </ul>
+        </div>
+
+        <!-- Status & Saved Bookings -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-alabaster/50 mb-4">Your Atelier</h4>
+          <p class="text-xs text-alabaster/70 leading-relaxed mb-3">
+            Confirmed reservations &amp; saved escapes are stored locally in your browser for instant reference.
+          </p>
+          <button
+            type="button"
+            id="footer-open-drawer-btn"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-terracotta text-white text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+            <span>View Saved Trip &amp; Bookings</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/55">
+        <p>&copy; <span id="copyright-year">2026</span> VOYAGER // ATELIER. All rights reserved.</p>
+        <p>Crafted with editorial care &bull; Host-ready single-file experience</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 2. Interactive Day-by-Day Itinerary & Booking Modal -->
+  <div id="itinerary-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-package-title">
+    <div id="itinerary-modal-backdrop" class="fixed inset-0 bg-ink/60 backdrop-blur-xs"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6 z-10">
+      <div class="relative bg-alabaster border border-hairline rounded-3xl max-w-4xl w-full shadow-floating overflow-hidden my-6">
+        <!-- Close Button -->
+        <button
+          type="button"
+          id="close-itinerary-modal"
+          class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/95 text-ink hover:bg-terracotta hover:text-white border border-hairline flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+          aria-label="Close Itinerary Modal"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Modal Hero Banner -->
+        <div class="relative h-56 sm:h-72 w-full bg-ivory">
+          <img
+            id="modal-hero-img"
+            src=""
+            alt=""
+            onerror="this.src='https://placehold.co/1200x500/1E2D24/FAF8F5?text=Voyage+Itinerary'"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-16 text-white">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium mb-1.5">
+              <span id="modal-category-badge" class="px-2.5 py-0.5 rounded-full bg-terracotta text-white"></span>
+              <span id="modal-location-text" class="inline-flex items-center gap-1 text-white/90"></span>
+              <span id="modal-duration-text" class="text-white/80"></span>
+            </div>
+            <h2 id="modal-package-title" class="font-editorial text-2xl sm:text-4xl font-semibold leading-tight"></h2>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <!-- Left Column: Perks + Day-by-Day Timeline -->
+          <div class="lg:col-span-7 space-y-6">
+            <p id="modal-summary" class="text-sm sm:text-base text-slateInk leading-relaxed"></p>
+
+            <!-- Included Perks -->
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-mutedInk mb-3">Included Atelier Perks</h3>
+              <div id="modal-perks" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Day-by-Day Timeline -->
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-mutedInk mb-3.5">Day-by-Day Progression</h3>
+              <div id="modal-timeline" class="space-y-3.5 border-l-2 border-terracotta/30 pl-4 ml-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Suite & Traveler Configurator + Instant Booking -->
+          <div class="lg:col-span-5">
+            <div class="bg-white border border-hairline rounded-2xl p-5 shadow-editorial space-y-5 sticky top-4">
+              <div class="flex items-center justify-between border-b border-hairline pb-3.5">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-mutedInk">Estimated Total</span>
+                  <p id="modal-total-price" class="font-editorial text-3xl font-bold text-ink mt-0.5"></p>
+                </div>
+                <button
+                  type="button"
+                  id="modal-save-toggle-btn"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-hairline bg-alabaster hover:border-terracotta text-xs font-semibold text-ink transition-colors cursor-pointer"
+                >
+                  <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                  <span id="modal-save-label">Save</span>
+                </button>
+              </div>
+
+              <!-- Travelers Selector -->
+              <div>
+                <label for="modal-travelers-input" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-1.5">
+                  Travelers
+                </label>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="modal-dec-travelers" class="w-9 h-9 rounded-xl border border-hairline bg-alabaster hover:bg-ivory flex items-center justify-center font-bold text-ink cursor-pointer" aria-label="Decrease travelers">-</button>
+                  <input
+                    type="number"
+                    id="modal-travelers-input"
+                    min="1"
+                    max="12"
+                    value="2"
+                    class="w-16 text-center py-2 rounded-xl border border-hairline bg-alabaster text-sm font-semibold text-ink"
+                  />
+                  <button type="button" id="modal-inc-travelers" class="w-9 h-9 rounded-xl border border-hairline bg-alabaster hover:bg-ivory flex items-center justify-center font-bold text-ink cursor-pointer" aria-label="Increase travelers">+</button>
+                </div>
+              </div>
+
+              <!-- Room / Tier Selector -->
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-2">
+                  Accommodation &amp; Experience Tier
+                </span>
+                <div class="space-y-2" id="modal-tier-options">
+                  <label class="flex items-center justify-between p-3 rounded-xl border border-hairline bg-alabaster cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta/5 transition-all">
+                    <div class="flex items-center gap-2.5">
+                      <input type="radio" name="suiteTier" value="Standard" data-mult="1" checked class="accent-terracotta" />
+                      <div>
+                        <p class="text-xs font-semibold text-ink">Standard Boutique</p>
+                        <p class="text-[11px] text-mutedInk">Curated rooms &amp; core experiences</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-slateInk">Base</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-3 rounded-xl border border-hairline bg-alabaster cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta/5 transition-all">
+                    <div class="flex items-center gap-2.5">
+                      <input type="radio" name="suiteTier" value="Signature" data-mult="1.35" class="accent-terracotta" />
+                      <div>
+                        <p class="text-xs font-semibold text-ink">Signature Terrace</p>
+                        <p class="text-[11px] text-mutedInk">Prime views &amp; private transfers</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-terracotta">+35%</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-3 rounded-xl border border-hairline bg-alabaster cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta/5 transition-all">
+                    <div class="flex items-center gap-2.5">
+                      <input type="radio" name="suiteTier" value="Royal Suite" data-mult="1.75" class="accent-terracotta" />
+                      <div>
+                        <p class="text-xs font-semibold text-ink">Royal Suite</p>
+                        <p class="text-[11px] text-mutedInk">Flagship suites &amp; bespoke dining</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-terracotta">+75%</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Booking Form -->
+              <form id="instant-booking-form" class="space-y-3 pt-1">
+                <div>
+                  <label for="booking-guest-name" class="block text-xs font-medium text-slateInk mb-1">Lead Traveler Name</label>
+                  <input
+                    type="text"
+                    id="booking-guest-name"
+                    required
+                    placeholder="e.g., Eleanor Vance"
+                    class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-terracotta"
+                  />
+                </div>
+                <div>
+                  <label for="booking-guest-email" class="block text-xs font-medium text-slateInk mb-1">Confirmation Email</label>
+                  <input
+                    type="email"
+                    id="booking-guest-email"
+                    required
+                    placeholder="eleanor@example.com"
+                    class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-terracotta"
+                  />
+                </div>
+                <div>
+                  <label for="booking-departure-date" class="block text-xs font-medium text-slateInk mb-1">Preferred Departure</label>
+                  <input
+                    type="date"
+                    id="booking-departure-date"
+                    required
+                    class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-terracotta"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full py-3 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer"
+                >
+                  Confirm Reservation Hold
+                </button>
+              </form>
+
+              <!-- Booking Confirmation Receipt Box -->
+              <div id="booking-confirmation-box" class="hidden p-4 rounded-2xl bg-forestDeep text-alabaster space-y-2">
+                <div class="flex items-center gap-2 text-amberAccent font-semibold text-xs uppercase tracking-wider">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Reservation Confirmed</span>
+                </div>
+                <p id="booking-ref-code" class="font-mono text-base font-bold text-white"></p>
+                <p id="booking-confirm-summary" class="text-xs text-alabaster/85 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal Story Reader Modal -->
+  <div id="story-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+    <div id="story-modal-backdrop" class="fixed inset-0 bg-ink/60 backdrop-blur-xs"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4 z-10">
+      <div class="relative bg-alabaster border border-hairline rounded-3xl max-w-2xl w-full shadow-floating overflow-hidden">
+        <button
+          type="button"
+          id="close-story-modal"
+          class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/95 text-ink hover:bg-terracotta hover:text-white border border-hairline flex items-center justify-center cursor-pointer"
+          aria-label="Close Story Reader"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="h-56 w-full bg-ivory">
+          <img id="story-modal-img" src="" alt="" onerror="this.src='https://placehold.co/900x400/1E2D24/FAF8F5?text=Journal+Dispatch'" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex items-center gap-3 text-xs text-mutedInk">
+            <span id="story-modal-tag" class="px-2.5 py-0.5 rounded-full bg-ivory border border-hairline text-terracotta font-semibold"></span>
+            <span id="story-modal-readtime"></span>
+          </div>
+          <h3 id="story-modal-title" class="font-editorial text-2xl sm:text-4xl font-semibold text-ink leading-tight"></h3>
+          <p id="story-modal-author" class="text-xs font-medium text-slateInk"></p>
+          <div id="story-modal-body" class="space-y-3.5 text-sm sm:text-base text-slateInk leading-relaxed pt-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Interactive Trip Planner / Saved Itinerary Slide-Over Drawer -->
+  <div id="trip-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Saved Trip and Concierge Drawer">
+    <div id="trip-drawer-backdrop" class="fixed inset-0 bg-ink/55 backdrop-blur-xs"></div>
+    <aside class="fixed inset-y-0 right-0 w-full max-w-lg bg-alabaster border-l border-hairline shadow-floating z-10 flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 sm:p-6 border-b border-hairline flex items-center justify-between bg-white">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">Trip Planner</span>
+          <h2 class="font-editorial text-2xl font-semibold text-ink">Saved Escapes &amp; Bookings</h2>
+        </div>
+        <button
+          type="button"
+          id="close-trip-drawer"
+          class="p-2.5 rounded-full border border-hairline bg-alabaster hover:bg-ivory text-ink cursor-pointer"
+          aria-label="Close Trip Drawer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+        <!-- Saved Packages List -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-mutedInk">Saved Voyages</h3>
+            <span id="drawer-budget-total" class="text-sm font-bold text-ink"></span>
+          </div>
+          <div id="saved-packages-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Custom Trip Notes -->
+        <div>
+          <label for="custom-trip-notes" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-2">
+            Custom Trip Notes &amp; Preferences
+          </label>
+          <textarea
+            id="custom-trip-notes"
+            rows="3"
+            placeholder="Dietary requests, preferred season, celebrating an anniversary, flight hubs..."
+            class="w-full p-3.5 rounded-2xl bg-white border border-hairline text-sm text-ink placeholder:text-mutedInk/70 focus:outline-none focus:border-terracotta"
+          ></textarea>
+        </div>
+
+        <!-- Request Custom Concierge Quote Form -->
+        <div class="bg-white border border-hairline rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <h3 class="font-editorial text-xl font-semibold text-ink">Request Custom Concierge Quote</h3>
+          <p class="text-xs text-mutedInk">
+            Send your saved selection and notes to a senior travel architect for a tailored proposal within 24 hours.
+          </p>
+          <form id="concierge-quote-form" class="space-y-3">
+            <input
+              type="text"
+              id="quote-name"
+              required
+              placeholder="Your full name"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-terracotta"
+            />
+            <input
+              type="email"
+              id="quote-email"
+              required
+              placeholder="Your email address"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-terracotta"
+            />
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-terracotta text-white font-semibold text-sm transition-colors cursor-pointer"
+            >
+              Request Concierge Quote
+            </button>
+          </form>
+          <div id="quote-confirmation" class="hidden p-3.5 rounded-xl bg-forestDeep text-alabaster text-xs leading-relaxed"></div>
+        </div>
+
+        <!-- Confirmed Bookings History from localStorage -->
+        <div id="confirmed-bookings-section" class="hidden pt-2 border-t border-hairline">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mutedInk mb-3">Confirmed Reservations</h3>
+          <div id="confirmed-bookings-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    /**
+     * VOYAGER // ATELIER — Application State, Curated Data, and Interactive Controllers
+     */
+    (function () {
+      'use strict';
+
+      // Exchange rates relative to USD base prices
+      const CURRENCY_CONFIG = {
+        USD: { symbol: '$', rate: 1, decimals: 0 },
+        EUR: { symbol: '€', rate: 0.92, decimals: 0 },
+        BDT: { symbol: '৳', rate: 119.5, decimals: 0 }
+      };
+
+      // Curated Travel Packages Dataset
+      const PACKAGES = [
+        {
+          id: 'amalfi-ravello',
+          title: 'Amalfi & Tyrrhenian Cliffside Odyssey',
+          location: 'Ravello & Capri, Italy',
+          category: 'Coastal & Islands',
+          style: 'Luxury',
+          pace: 'unhurried',
+          tier: 'signature',
+          durationDays: 8,
+          rating: 4.9,
+          reviewCount: 84,
+          basePriceUSD: 4400,
+          image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Wake above lemon groves in Ravello, sail hidden limestone grottoes aboard a classic wooden Riva launch, and dine on coastal harvests overlooking the Tyrrhenian Sea.',
+          perks: [
+            'Private Riva wooden boat charter around Capri',
+            '7 nights in cliffside heritage villas & boutique hotels',
+            'Private lemon-grove lunch & cellar tasting',
+            'Seamless private transfers from Naples'
+          ],
+          itinerary: [
+            { day: 1, title: 'Arrival in Ravello & Sunset Villa Check-In', detail: 'Private transfer along the coastal road followed by welcome aperitivo overlooking the Gulf of Salerno.' },
+            { day: 2, title: 'Villa Cimbrone Terraces & Artisan Ceramics', detail: 'Morning stroll through infinity gardens and private workshop visit with a third-generation Vietri ceramicist.' },
+            { day: 3, title: 'Wooden Boat Charter to Capri & Blue Coves', detail: 'Anchor in quiet coves away from crowds with a fresh coastal picnic prepared on board.' },
+            { day: 4, title: 'Path of the Gods & Terrace Tasting', detail: 'Guided scenic walk with a local botanist, afternoon rest, and candlelit dinner.' },
+            { day: 5, title: 'Positano & Private Culinary Session', detail: 'Explore steep stairways and boutiques before a hands-on handmade pasta & seafood evening.' },
+            { day: 6, title: 'Slow Morning & Coastal Spa Ritual', detail: 'Unhurried morning swim and Mediterranean botanical spa treatment.' },
+            { day: 7, title: 'Amalfi Paper Mill & Farewell Dinner', detail: 'Discover centuries-old papermaking craft followed by a celebratory farewell tasting menu.' },
+            { day: 8, title: 'Departure Transfer', detail: 'Private chauffeured transfer to Naples rail station or airport.' }
+          ]
+        },
+        {
+          id: 'patagonia-granite',
+          title: 'Patagonia Granite, Glaciers & Steppe',
+          location: 'Torres del Paine & El Chaltén, Chile & Argentina',
+          category: 'Mountain & Trekking',
+          style: 'Adventure',
+          pace: 'active',
+          tier: 'signature',
+          durationDays: 10,
+          rating: 4.9,
+          reviewCount: 62,
+          basePriceUSD: 5200,
+          image: 'https://images.unsplash.com/photo-1518182170546-07661fd94a44?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Traverse wind-carved granite spires, turquoise glacial lakes, and vast Patagonian steppe accompanied by seasoned wilderness naturalists.',
+          perks: [
+            'Private mountain & glaciology field guides',
+            'Design lodges with panoramic massif views',
+            'All backcountry meals, trail provisions & gear support',
+            'Cross-border private overland transfers'
+          ],
+          itinerary: [
+            { day: 1, title: 'Gateway Arrival & Steppe Orientation', detail: 'Settle into your wilderness lodge and review route conditions with your lead naturalist.' },
+            { day: 2, title: 'French Valley & Hanging Glacier Trail', detail: 'Trek beneath towering granite walls with dramatic views of cascading ice.' },
+            { day: 3, title: 'Condor Lookout & Patagonian Wildlife', detail: 'Track Andean condors and guanacos across windswept ridges at golden hour.' },
+            { day: 4, title: 'Grey Glacier Zodiac & Ice Walk', detail: 'Navigate past sculpted icebergs before an afternoon sauna recovery.' },
+            { day: 5, title: 'Crossing into Argentina & Fitz Roy Views', detail: 'Journey across open pampas toward El Chaltén as jagged peaks emerge on the horizon.' },
+            { day: 6, title: 'Laguna de los Tres Sunrise Ascent', detail: 'Early departure for iconic alpine reflections beneath Mount Fitz Roy.' },
+            { day: 7, title: 'Laguna Torre & Glacial Moraine', detail: 'Follow river valleys framed by dramatic needle-like spires.' },
+            { day: 8, title: 'Estancia Heritage & Asado Evening', detail: 'Experience traditional gaucho ranch culture and slow-roasted Patagonian lamb.' },
+            { day: 9, title: 'Restorative Lodge Day', detail: 'Optional gentle valley walk, photography session, or fireside reading.' },
+            { day: 10, title: 'Departure', detail: 'Transfer to regional airport for onward flights.' }
+          ]
+        },
+        {
+          id: 'kyoto-heritage',
+          title: 'Kyoto & Kanazawa: Quiet Traditions',
+          location: 'Kyoto & Kanazawa, Japan',
+          category: 'Cultural & Heritage',
+          style: 'Cultural',
+          pace: 'balanced',
+          tier: 'accessible',
+          durationDays: 7,
+          rating: 4.8,
+          reviewCount: 95,
+          basePriceUSD: 3450,
+          image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Step inside tranquil moss temples, private tea pavilions, and gold-leaf ateliers with an architectural historian across Kyoto and Kanazawa.',
+          perks: [
+            'Private architectural & cultural historian',
+            'Machiyaka & ryokan stays with kaiseki dining',
+            'Private tea ceremony & gold-leaf studio access',
+            'First-class rail transfers between cities'
+          ],
+          itinerary: [
+            { day: 1, title: 'Kyoto Arrival & Lantern-Lit Alley Walk', detail: 'Check into your restored wooden residence and enjoy an intimate seasonal welcome supper.' },
+            { day: 2, title: 'Zen Gardens & Private Tea Pavilion', detail: 'Early-morning access to contemplative stone and moss gardens followed by a private matcha ritual.' },
+            { day: 3, title: 'Nishijin Weavers & Woodblock Prints', detail: 'Meet master craftspeople preserving centuries-old textile and printmaking techniques.' },
+            { day: 4, title: 'Thunderbird Express to Kanazawa', detail: 'Glide north to Kanazawa and tour Kenroku-en garden with historical commentary.' },
+            { day: 5, title: 'Samurai District & Gold-Leaf Atelier', detail: 'Explore earthen-walled lanes and craft your own delicate gold-leaf piece.' },
+            { day: 6, title: 'Return to Kyoto & Kaiseki Farewell', detail: 'Enjoy a multi-course seasonal kaiseki dinner celebrating regional ingredients.' },
+            { day: 7, title: 'Departure from Kansai / Kyoto', detail: 'Assisted transfer to station or airport.' }
+          ]
+        },
+        {
+          id: 'sylhet-sanctuary',
+          title: 'Sylhet Tea Hills & Ratargul Sanctuary',
+          location: 'Sreemangal & Sylhet, Bangladesh',
+          category: 'Luxury Retreats',
+          style: 'Eco',
+          pace: 'unhurried',
+          tier: 'accessible',
+          durationDays: 5,
+          rating: 4.8,
+          reviewCount: 51,
+          basePriceUSD: 1850,
+          image: 'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Mist-draped emerald tea estates, freshwater swamp forests, and quiet eco-suites designed for deep stillness and birdlife discovery.',
+          perks: [
+            'Eco-luxury estate suites surrounded by tea gardens',
+            'Wooden canoe glide through Ratargul swamp forest',
+            'Lawachara rainforest walk with wildlife guide',
+            'Seven-layer spiced tea tasting & local culinary hosts'
+          ],
+          itinerary: [
+            { day: 1, title: 'Arrival in Sreemangal & Tea Estate Veranda', detail: 'Settle into lush hillside surroundings and watch mist settle over rolling tea bushes.' },
+            { day: 2, title: 'Lawachara Canopy & Estate Tasting', detail: 'Morning biodiversity walk through evergreen forest followed by a curated tea flight.' },
+            { day: 3, title: 'Baikka Beel Wetlands & Slow Afternoon', detail: 'Spot migratory and resident waterbirds before a calm hammock afternoon.' },
+            { day: 4, title: 'Ratargul Swamp Forest Canoe Excursion', detail: 'Drift quietly beneath partially submerged monsoon trees on a traditional wooden boat.' },
+            { day: 5, title: 'Morning Mist & Return Departure', detail: 'Sunrise garden walk and private transfer back to hub.' }
+          ]
+        },
+        {
+          id: 'maldives-lagoon',
+          title: 'Baa Atoll Coral & Overwater Stillness',
+          location: 'Baa Atoll Biosphere, Maldives',
+          category: 'Coastal & Islands',
+          style: 'Honeymoon',
+          pace: 'unhurried',
+          tier: 'ultra',
+          durationDays: 6,
+          rating: 5.0,
+          reviewCount: 73,
+          basePriceUSD: 6400,
+          image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Private overwater sanctuary inside a UNESCO biosphere reserve, complete with marine biologist reef swims, sandbank starlight dining, and ocean spa pavilions.',
+          perks: [
+            'Overwater or beachfront pool villa with direct lagoon access',
+            'Guided coral reef & manta ray snorkeling with marine biologist',
+            'Private castaway sandbank dinner under the stars',
+            'Seaplane transfers from Malé'
+          ],
+          itinerary: [
+            { day: 1, title: 'Seaplane Arrival & Lagoon Sunset', detail: 'Scenic seaplane transfer over turquoise atolls and barefoot arrival at your villa.' },
+            { day: 2, title: 'UNESCO House Reef & Coral Restoration', detail: 'Snorkel vibrant coral gardens and join an afternoon marine conservation session.' },
+            { day: 3, title: 'Overwater Hydrotherapy & Ocean Breeze', detail: 'Dedicated wellness day with holistic treatments and private plunge pool leisure.' },
+            { day: 4, title: 'Private Sandbank Picnic & Sunset Sail', detail: 'Spend hours on a secluded sandbar followed by a sail into dusk.' },
+            { day: 5, title: 'Chef’s Beach Table & Stargazing', detail: 'Intimate coastal tasting menu paired with southern-sky astronomy.' },
+            { day: 6, title: 'Final Lagoon Swim & Seaplane Departure', detail: 'Leisurely morning before seaplane transfer back to Malé.' }
+          ]
+        },
+        {
+          id: 'dolomites-refuge',
+          title: 'Dolomites High Passes & Alpine Refuges',
+          location: 'Val Gardena & Alta Badia, Italy',
+          category: 'Mountain & Trekking',
+          style: 'Adventure',
+          pace: 'active',
+          tier: 'signature',
+          durationDays: 7,
+          rating: 4.9,
+          reviewCount: 58,
+          basePriceUSD: 3950,
+          image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Dramatic pale-limestone peaks, meadow trails, and Ladin mountain cuisine linking timber-lined alpine hotels with high-altitude huts.',
+          perks: [
+            'Certified IFMGA alpine guide for scenic ridge routes',
+            'Timber-and-stone mountain hotel with thermal infinity pool',
+            'Ladin culinary tastings & alpine hut lunches',
+            'Cable-car & private shuttle logistics'
+          ],
+          itinerary: [
+            { day: 1, title: 'Arrival in Val Gardena & Alpine Welcome', detail: 'Settle into crisp mountain air and soak in panoramic peak views.' },
+            { day: 2, title: 'Seceda Ridge & Odle Peaks Traverse', detail: 'Dramatic ridge walk contrasting sheer limestone walls with wildflower meadows.' },
+            { day: 3, title: 'Tre Cime Circuit & Hut Lunch', detail: 'Iconic cirque trail with hearty alpine polenta and mountain cheeses.' },
+            { day: 4, title: 'Thermal Spa & Ladin Heritage', detail: 'Unwind in alpine wellness waters and learn about Ladin traditions.' },
+            { day: 5, title: 'Sella Group High Pass', detail: 'Sweeping views across jagged summits and emerald valleys.' },
+            { day: 6, title: 'Slow Meadow Walk & Cellar Evening', detail: 'Gentle morning walk followed by South Tyrolean wine pairing.' },
+            { day: 7, title: 'Departure', detail: 'Transfer toward Venice or Innsbruck.' }
+          ]
+        },
+        {
+          id: 'marrakech-atlas',
+          title: 'Marrakech Riads & High Atlas Kasbahs',
+          location: 'Marrakech & Atlas Foothills, Morocco',
+          category: 'Cultural & Heritage',
+          style: 'Cultural',
+          pace: 'balanced',
+          tier: 'accessible',
+          durationDays: 6,
+          rating: 4.7,
+          reviewCount: 67,
+          basePriceUSD: 2890,
+          image: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Courtyard riads scented with orange blossom, private spice and zellige artisans in the medina, and tranquil stone terraces below the Atlas peaks.',
+          perks: [
+            'Courtyard riad in Marrakech + Atlas mountain kasbah',
+            'Private medina architecture & artisan studio tour',
+            'Traditional hammam & mint-tea terrace hospitality',
+            'Private 4x4 transfers'
+          ],
+          itinerary: [
+            { day: 1, title: 'Medina Courtyard Arrival', detail: 'Step from bustling lanes into a serene zellige-tiled courtyard and rooftop dinner.' },
+            { day: 2, title: 'Islamic Geometry, Zellige & Spice Guilds', detail: 'Guided exploration of historic architecture and master tile & brass workshops.' },
+            { day: 3, title: 'Secret Gardens & Hammam Ritual', detail: 'Botanical courtyard strolls followed by a traditional hammam experience.' },
+            { day: 4, title: 'Ascent to the High Atlas Foothills', detail: 'Travel through walnut valleys to a stone mountain retreat.' },
+            { day: 5, title: 'Berber Village Walk & Rooftop Sunset', detail: 'Walk terraced orchards with a local host and watch alpenglow over the peaks.' },
+            { day: 6, title: 'Departure from Marrakech', detail: 'Private transfer to Marrakech Menara Airport.' }
+          ]
+        },
+        {
+          id: 'scottish-highlands',
+          title: 'Scottish Highlands & Hebridean Solitude',
+          location: 'Glencoe & Isle of Skye, Scotland',
+          category: 'Luxury Retreats',
+          style: 'Honeymoon',
+          pace: 'unhurried',
+          tier: 'ultra',
+          durationDays: 7,
+          rating: 4.9,
+          reviewCount: 49,
+          basePriceUSD: 5800,
+          image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Moody sea lochs, heather-clad glens, private coastal boat outings, and candlelit whisky & dining rooms across Skye and the Highlands.',
+          perks: [
+            'Secluded Highland estate & Skye coastal suites',
+            'Private sea-loch boat charter & coastal wildlife spotting',
+            'Curated single-malt & local larder tasting',
+            'Dedicated chauffeur throughout'
+          ],
+          itinerary: [
+            { day: 1, title: 'Journey North to the Glens', detail: 'Scenic drive through dramatic glens to your Highland estate.' },
+            { day: 2, title: 'Lochside Stroll & Fireside Dining', detail: 'Crisp coastal air and seasonal Highland tasting menu.' },
+            { day: 3, title: 'Crossing to the Isle of Skye', detail: 'Arrive on Skye and explore dramatic sea cliffs and quiet coves.' },
+            { day: 4, title: 'Private Sea-Loch Charter', detail: 'Scan for sea eagles, seals, and porpoises along rugged headlands.' },
+            { day: 5, title: 'Quiraing Ridges & Craft Tasting', detail: 'Panoramic viewpoints followed by a private tasting session.' },
+            { day: 6, title: 'Leisurely Coastal Day & Farewell Supper', detail: 'Rest at your pace before a final candlelit supper.' },
+            { day: 7, title: 'Onward Transfer', detail: 'Chauffeured transfer to rail or airport hub.' }
+          ]
+        }
+      ];
+
+      // Travel Journal Stories Dataset
+      const STORIES = [
+        {
+          id: 'art-of-slow-arrival',
+          title: 'Why the First Forty-Eight Hours Should Never Be Rushed',
+          tag: 'Essay',
+          readTime: '4 min read',
+          author: 'By Camille Laurent, Head of Curation',
+          image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'How leaving the opening two days of any expedition uncrowded transforms jet lag and transit stress into genuine presence.',
+          paragraphs: [
+            'Most itineraries front-load their heaviest sightseeing on day two, turning a long-awaited journey into an exercise in checklist stamina. When you arrive in a new climate or time zone, your senses need quiet calibration before they can absorb nuance.',
+            'At VOYAGER // ATELIER, we design opening mornings around light, water, and unhurried walks—a boat glide across a quiet bay, a garden path at dusk, or a single long meal—so the place meets you where you are.'
+          ]
+        },
+        {
+          id: 'architecture-of-sanctuary',
+          title: 'Materials That Belong: Stone, Cedar, and Salt Air',
+          tag: 'Architecture',
+          readTime: '5 min read',
+          author: 'By Mateo Silva, Field Architect',
+          image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'The most memorable properties never compete with their surroundings; they borrow their texture and shadow from the landscape.',
+          paragraphs: [
+            'A sanctuary feels authentic when its walls echo the quarry down the road and its shade lines track the sun across the seasons. Whether lime plaster in southern Italy or charred cedar in East Asia, local craft gives a room immediate gravity.',
+            'We prioritize stays where architecture frames nature like a viewfinder rather than sealing it behind tinted glass.'
+          ]
+        },
+        {
+          id: 'monsoon-greens-sylhet',
+          title: 'Notes From the Tea Hills: Verdant Silence in Sylhet',
+          tag: 'Dispatch',
+          readTime: '4 min read',
+          author: 'By Farhan Kabir, Regional Specialist',
+          image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'Rolling green contours, freshwater swamp forests, and quiet evenings steeped in regional hospitality.',
+          paragraphs: [
+            'Few landscapes shift mood as swiftly as tea hills when afternoon cloud drifts across the valley floor. Within an hour, the horizon softens into layers of sage, emerald, and slate.',
+            'Pairing hillside rest with a wooden boat excursion through Ratargul’s flooded canopy offers a rare study in calm water and living green.'
+          ]
+        }
+      ];
+
+      // Storage Keys
+      const STORAGE_KEYS = {
+        SAVED_IDS: 'voyager_atelier_saved_ids_v1',
+        NOTES: 'voyager_atelier_trip_notes_v1',
+        BOOKINGS: 'voyager_atelier_bookings_v1',
+        CURRENCY: 'voyager_atelier_currency_v1'
+      };
+
+      // Application State
+      const state = {
+        currency: loadFromStorage(STORAGE_KEYS.CURRENCY, 'USD'),
+        category: 'All',
+        searchQuery: '',
+        styleFilter: 'All',
+        durationFilter: 'Any',
+        travelersFilter: 2,
+        savedIds: loadFromStorage(STORAGE_KEYS.SAVED_IDS, ['amalfi-ravello']),
+        notes: loadFromStorage(STORAGE_KEYS.NOTES, ''),
+        bookings: loadFromStorage(STORAGE_KEYS.BOOKINGS, []),
+        activeModalPackageId: null,
+        quiz: {
+          vibe: null,
+          pace: null,
+          tier: null
+        }
+      };
+
+      // Safe localStorage helpers
+      function loadFromStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveToStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota/privacy mode errors gracefully
+        }
+      }
+
+      // Currency Formatter
+      function formatPrice(usdAmount, currencyCode = state.currency) {
+        const cfg = CURRENCY_CONFIG[currencyCode] || CURRENCY_CONFIG.USD;
+        const converted = Math.round(usdAmount * cfg.rate);
+        return `${cfg.symbol}${converted.toLocaleString('en-US')}`;
+      }
+
+      // Toast Notification System (replaces alert())
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const accentClass = type === 'success' ? 'border-l-4 border-l-emerald-600' : 'border-l-4 border-l-terracotta';
+        toast.className = `pointer-events-auto bg-ink text-alabaster ${accentClass} rounded-2xl px-4 py-3 shadow-floating text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300`;
+        toast.innerHTML = `
+          <span>${escapeHTML(message)}</span>
+          <button type="button" class="text-alabaster/70 hover:text-white cursor-pointer" aria-label="Dismiss notification">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        `;
+
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        container.appendChild(toast);
+        refreshIcons();
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 260);
+        }, 3200);
+      }
+
+      // HTML Escape Helper
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Refresh Lucide icons cleanly
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Toggle Saved Package
+      function toggleSavePackage(packageId) {
+        const idx = state.savedIds.indexOf(packageId);
+        const pkg = PACKAGES.find((p) => p.id === packageId);
+        if (idx >= 0) {
+          state.savedIds.splice(idx, 1);
+          if (pkg) showToast(`Removed "${pkg.title}" from your trip.`);
+        } else {
+          state.savedIds.push(packageId);
+          if (pkg) showToast(`Saved "${pkg.title}" to My Trip.`, 'success');
+        }
+        saveToStorage(STORAGE_KEYS.SAVED_IDS, state.savedIds);
+        updateSavedBadge();
+        renderPackagesGrid();
+        renderTripDrawer();
+        if (state.activeModalPackageId === packageId) {
+          updateModalSaveButton(packageId);
+        }
+        if (!document.getElementById('quiz-results').classList.contains('hidden')) {
+          renderQuizMatches();
+        }
+      }
+
+      function updateSavedBadge() {
+        const badge = document.getElementById('saved-count-badge');
+        if (badge) {
+          badge.textContent = String(state.savedIds.length);
+        }
+      }
+
+      // Filter Packages Logic
+      function getFilteredPackages() {
+        return PACKAGES.filter((pkg) => {
+          const matchesCategory = state.category === 'All' || pkg.category === state.category;
+          const matchesStyle = state.styleFilter === 'All' || pkg.style === state.styleFilter;
+
+          let matchesDuration = true;
+          if (state.durationFilter === 'short') matchesDuration = pkg.durationDays <= 7;
+          else if (state.durationFilter === 'medium') matchesDuration = pkg.durationDays >= 8 && pkg.durationDays <= 10;
+          else if (state.durationFilter === 'long') matchesDuration = pkg.durationDays >= 11;
+
+          const q = state.searchQuery.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            pkg.title.toLowerCase().includes(q) ||
+            pkg.location.toLowerCase().includes(q) ||
+            pkg.category.toLowerCase().includes(q) ||
+            pkg.style.toLowerCase().includes(q) ||
+            pkg.summary.toLowerCase().includes(q);
+
+          return matchesCategory && matchesStyle && matchesDuration && matchesSearch;
+        });
+      }
+
+      // Render Packages Grid
+      function renderPackagesGrid() {
+        const grid = document.getElementById('packages-grid');
+        const emptyState = document.getElementById('empty-packages-state');
+        const counter = document.getElementById('results-counter');
+        const resetBtn = document.getElementById('reset-filters-btn');
+
+        const filtered = getFilteredPackages();
+        counter.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'voyage' : 'voyages'}`;
+
+        const hasActiveFilter =
+          state.category !== 'All' ||
+          state.styleFilter !== 'All' ||
+          state.durationFilter !== 'Any' ||
+          state.searchQuery.trim() !== '';
+
+        resetBtn.classList.toggle('hidden', !hasActiveFilter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered
+          .map((pkg) => {
+            const isSaved = state.savedIds.includes(pkg.id);
+            return `
+              <article class="group bg-white border border-hairline rounded-3xl overflow-hidden shadow-editorial hover:shadow-floating hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div class="relative h-52 w-full overflow-hidden bg-ivory">
+                    <img
+                      src="${escapeHTML(pkg.image)}"
+                      alt="${escapeHTML(pkg.title)} in ${escapeHTML(pkg.location)}"
+                      loading="lazy"
+                      onerror="this.src='https://placehold.co/800x520/1E2D24/FAF8F5?text=${encodeURIComponent(pkg.location)}'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div class="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+                      <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-ink text-[11px] font-semibold shadow-2xs">
+                        ${escapeHTML(pkg.style)}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      data-save-id="${escapeHTML(pkg.id)}"
+                      aria-label="${isSaved ? 'Remove from saved trip' : 'Save to trip'}: ${escapeHTML(pkg.title)}"
+                      aria-pressed="${isSaved}"
+                      class="save-pkg-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-sm ${
+                        isSaved
+                          ? 'bg-terracotta text-white'
+                          : 'bg-white/95 text-ink hover:text-terracotta'
+                      }"
+                    >
+                      <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex items-center justify-between gap-2 text-xs text-mutedInk mb-1.5">
+                      <span class="inline-flex items-center gap-1 truncate">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta shrink-0"></i>
+                        <span class="truncate">${escapeHTML(pkg.location)}</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1 font-semibold text-ink shrink-0">
+                        <i data-lucide="star" class="w-3.5 h-3.5 text-amberAccent fill-amberAccent"></i>
+                        ${pkg.rating.toFixed(1)}
+                      </span>
+                    </div>
+
+                    <h3 class="font-editorial text-2xl font-semibold text-ink leading-snug group-hover:text-terracotta transition-colors">
+                      ${escapeHTML(pkg.title)}
+                    </h3>
+
+                    <p class="text-xs text-slateInk mt-2 line-clamp-2 leading-relaxed">
+                      ${escapeHTML(pkg.summary)}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="px-5 pb-5 pt-3 border-t border-hairline/80 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-mutedInk">${pkg.durationDays} Days &bull; Per Guest</span>
+                    <span class="text-base font-bold text-ink">${formatPrice(pkg.basePriceUSD)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-open-itinerary="${escapeHTML(pkg.id)}"
+                    class="open-itinerary-btn px-4 py-2 rounded-full bg-ink hover:bg-terracotta text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                  >
+                    View Itinerary
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Bind card events
+        grid.querySelectorAll('.save-pkg-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSavePackage(btn.dataset.saveId);
+          });
+        });
+
+        grid.querySelectorAll('.open-itinerary-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openItineraryModal(btn.dataset.openItinerary);
+          });
+        });
+
+        refreshIcons();
+      }
+
+      // Category Tabs Active Styling
+      function updateCategoryTabsUI() {
+        document.querySelectorAll('.category-tab').forEach((tab) => {
+          const isSelected = tab.dataset.category === state.category;
+          tab.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            tab.className = 'category-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer bg-ink text-alabaster shadow-2xs';
+          } else {
+            tab.className = 'category-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer bg-ivory text-slateInk hover:text-ink border border-hairline';
+          }
+        });
+      }
+
+      // Currency Switcher Update
+      function setCurrency(newCurrency) {
+        if (!CURRENCY_CONFIG[newCurrency]) return;
+        state.currency = newCurrency;
+        saveToStorage(STORAGE_KEYS.CURRENCY, newCurrency);
+
+        document.querySelectorAll('.currency-btn').forEach((btn) => {
+          const active = btn.dataset.currency === newCurrency;
+          btn.className = active
+            ? 'currency-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer bg-ink text-alabaster'
+            : 'currency-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer text-slateInk hover:text-ink';
+        });
+
+        // Update quiz budget tier price hints
+        document.querySelectorAll('.quiz-price-cap').forEach((el) => {
+          const usdCap = Number(el.dataset.usdCap || 0);
+          el.textContent = formatPrice(usdCap);
+        });
+
+        renderPackagesGrid();
+        renderTripDrawer();
+        if (state.activeModalPackageId) {
+          updateModalPrice();
+        }
+        if (!document.getElementById('quiz-results').classList.contains('hidden')) {
+          renderQuizMatches();
+        }
+      }
+
+      // 2. Itinerary & Booking Modal Logic
+      function openItineraryModal(packageId) {
+        const pkg = PACKAGES.find((p) => p.id === packageId);
+        if (!pkg) return;
+
+        state.activeModalPackageId = packageId;
+        const modal = document.getElementById('itinerary-modal');
+
+        document.getElementById('modal-hero-img').src = pkg.image;
+        document.getElementById('modal-hero-img').alt = pkg.title;
+        document.getElementById('modal-category-badge').textContent = `${pkg.category} · ${pkg.style}`;
+        document.getElementById('modal-location-text').textContent = pkg.location;
+        document.getElementById('modal-duration-text').textContent = `• ${pkg.durationDays} Days`;
+        document.getElementById('modal-package-title').textContent = pkg.title;
+        document.getElementById('modal-summary').textContent = pkg.summary;
+
+        // Perks
+        document.getElementById('modal-perks').innerHTML = pkg.perks
+          .map(
+            (perk) => `
+              <div class="flex items-start gap-2 text-xs text-slateInk bg-ivory/80 border border-hairline rounded-xl p-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+                <span>${escapeHTML(perk)}</span>
+              </div>
+            `
+          )
+          .join('');
+
+        // Day-by-day timeline
+        document.getElementById('modal-timeline').innerHTML = pkg.itinerary
+          .map(
+            (item) => `
+              <div class="relative">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Day ${item.day}</span>
+                <h4 class="text-sm font-semibold text-ink">${escapeHTML(item.title)}</h4>
+                <p class="text-xs text-slateInk mt-0.5 leading-relaxed">${escapeHTML(item.detail)}</p>
+              </div>
+            `
+          )
+          .join('');
+
+        // Reset travelers & tier
+        const travelersInput = document.getElementById('modal-travelers-input');
+        travelersInput.value = String(Math.max(1, state.travelersFilter || 2));
+        const defaultTierRadio = document.querySelector('input[name="suiteTier"][value="Standard"]');
+        if (defaultTierRadio) defaultTierRadio.checked = true;
+
+        // Reset booking form state
+        document.getElementById('instant-booking-form').classList.remove('hidden');
+        document.getElementById('booking-confirmation-box').classList.add('hidden');
+        document.getElementById('instant-booking-form').reset();
+
+        // Set default departure date to 30 days ahead
+        const dateInput = document.getElementById('booking-departure-date');
+        const futureDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+        dateInput.min = new Date().toISOString().split('T')[0];
+        dateInput.value = futureDate.toISOString().split('T')[0];
+
+        updateModalSaveButton(packageId);
+        updateModalPrice();
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+      }
+
+      function closeItineraryModal() {
+        const modal = document.getElementById('itinerary-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        state.activeModalPackageId = null;
+      }
+
+      function updateModalSaveButton(packageId) {
+        const isSaved = state.savedIds.includes(packageId);
+        const btn = document.getElementById('modal-save-toggle-btn');
+        const label = document.getElementById('modal-save-label');
+        const icon = btn.querySelector('svg, i');
+        label.textContent = isSaved ? 'Saved' : 'Save';
+        btn.classList.toggle('border-terracotta', isSaved);
+        btn.classList.toggle('text-terracotta', isSaved);
+        if (icon) {
+          icon.classList.toggle('fill-terracotta', isSaved);
+        }
+      }
+
+      function calculateModalTotalUSD() {
+        const pkg = PACKAGES.find((p) => p.id === state.activeModalPackageId);
+        if (!pkg) return 0;
+        const travelers = Math.max(1, Math.min(12, Number(document.getElementById('modal-travelers-input').value) || 1));
+        const selectedRadio = document.querySelector('input[name="suiteTier"]:checked');
+        const mult = selectedRadio ? Number(selectedRadio.dataset.mult || 1) : 1;
+        return pkg.basePriceUSD * mult * travelers;
+      }
+
+      function updateModalPrice() {
+        const totalUSD = calculateModalTotalUSD();
+        document.getElementById('modal-total-price').textContent = formatPrice(totalUSD);
+      }
+
+      // Generate Booking Reference Code: VYG-2026-XXXX
+      function generateBookingRef() {
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        return `VYG-2026-${randomNum}`;
+      }
+
+      // 3. Trip Planner / Saved Itinerary Drawer
+      function openTripDrawer() {
+        renderTripDrawer();
+        document.getElementById('trip-drawer').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+      }
+
+      function closeTripDrawer() {
+        document.getElementById('trip-drawer').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function renderTripDrawer() {
+        const listEl = document.getElementById('saved-packages-list');
+        const budgetEl = document.getElementById('drawer-budget-total');
+        const notesEl = document.getElementById('custom-trip-notes');
+
+        notesEl.value = state.notes;
+
+        const savedPkgs = state.savedIds
+          .map((id) => PACKAGES.find((p) => p.id === id))
+          .filter(Boolean);
+
+        const totalUSD = savedPkgs.reduce((sum, pkg) => sum + pkg.basePriceUSD * (state.travelersFilter || 2), 0);
+        budgetEl.textContent = savedPkgs.length > 0 ? `Est. ${formatPrice(totalUSD)} (${state.travelersFilter || 2} guests)` : '';
+
+        if (savedPkgs.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-5 rounded-2xl bg-white border border-hairline text-center">
+              <p class="text-sm font-medium text-ink">Your saved trip list is currently empty.</p>
+              <p class="text-xs text-mutedInk mt-1">Tap the heart icon on any voyage card or use the Mood Matcher to save escapes here.</p>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = savedPkgs
+            .map(
+              (pkg) => `
+                <div class="bg-white border border-hairline rounded-2xl p-3.5 flex items-center gap-3.5 shadow-2xs">
+                  <img
+                    src="${escapeHTML(pkg.image)}"
+                    alt="${escapeHTML(pkg.title)}"
+                    onerror="this.src='https://placehold.co/160x120/1E2D24/FAF8F5?text=Voyage'"
+                    class="w-16 h-16 rounded-xl object-cover shrink-0 bg-ivory"
+                  />
+                  <div class="flex-1 min-w-0">
+                    <p class="text-[11px] font-medium text-terracotta truncate">${escapeHTML(pkg.location)}</p>
+                    <h4 class="font-editorial text-lg font-semibold text-ink truncate">${escapeHTML(pkg.title)}</h4>
+                    <p class="text-xs font-semibold text-slateInk">${formatPrice(pkg.basePriceUSD)} <span class="font-normal text-mutedInk">/ guest &bull; ${pkg.durationDays}d</span></p>
+                  </div>
+                  <div class="flex flex-col gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      data-drawer-view="${escapeHTML(pkg.id)}"
+                      class="drawer-view-btn px-2.5 py-1 rounded-lg bg-ivory hover:bg-ink hover:text-white text-[11px] font-semibold text-ink transition-colors cursor-pointer"
+                    >
+                      Itinerary
+                    </button>
+                    <button
+                      type="button"
+                      data-drawer-remove="${escapeHTML(pkg.id)}"
+                      class="drawer-remove-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-mutedInk hover:text-terracotta transition-colors cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              `
+            )
+            .join('');
+
+          listEl.querySelectorAll('.drawer-view-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              closeTripDrawer();
+              openItineraryModal(btn.dataset.drawerView);
+            });
+          });
+
+          listEl.querySelectorAll('.drawer-remove-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              toggleSavePackage(btn.dataset.drawerRemove);
+            });
+          });
+        }
+
+        // Confirmed Bookings History
+        const bookingsSection = document.getElementById('confirmed-bookings-section');
+        const bookingsList = document.getElementById('confirmed-bookings-list');
+        if (state.bookings.length > 0) {
+          bookingsSection.classList.remove('hidden');
+          bookingsList.innerHTML = state.bookings
+            .map(
+              (b) => `
+                <div class="p-3.5 rounded-2xl bg-white border border-hairline text-xs space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono font-bold text-terracotta">${escapeHTML(b.ref)}</span>
+                    <span class="text-mutedInk">${escapeHTML(b.date)}</span>
+                  </div>
+                  <p class="font-semibold text-ink">${escapeHTML(b.packageTitle)}</p>
+                  <p class="text-mutedInk">${escapeHTML(b.tier)} &bull; ${b.travelers} guest(s) &bull; ${escapeHTML(b.formattedTotal)}</p>
+                </div>
+              `
+            )
+            .join('');
+        } else {
+          bookingsSection.classList.add('hidden');
+        }
+
+        refreshIcons();
+      }
+
+      // 4. Destination Mood / Quiz Matcher
+      function setQuizStep(stepNum) {
+        document.querySelectorAll('.quiz-step').forEach((el) => el.classList.add('hidden'));
+        document.getElementById('quiz-results').classList.add('hidden');
+
+        if (stepNum <= 3) {
+          document.getElementById(`quiz-step-${stepNum}`).classList.remove('hidden');
+        }
+
+        const pill1 = document.getElementById('step-pill-1');
+        const pill2 = document.getElementById('step-pill-2');
+        const pill3 = document.getElementById('step-pill-3');
+
+        const activePill = 'w-7 h-7 rounded-full bg-terracotta text-white flex items-center justify-center';
+        const donePill = 'w-7 h-7 rounded-full bg-ink text-alabaster flex items-center justify-center';
+        const idlePill = 'w-7 h-7 rounded-full bg-ivory border border-hairline text-mutedInk flex items-center justify-center';
+
+        pill1.className = stepNum === 1 ? activePill : donePill;
+        pill2.className = stepNum === 2 ? activePill : stepNum > 2 ? donePill : idlePill;
+        pill3.className = stepNum === 3 ? activePill : stepNum > 3 ? donePill : idlePill;
+      }
+
+      function renderQuizMatches() {
+        document.querySelectorAll('.quiz-step').forEach((el) => el.classList.add('hidden'));
+        document.getElementById('quiz-results').classList.remove('hidden');
+
+        // Score packages by vibe, pace, and budget tier
+        const scored = PACKAGES.map((pkg) => {
+          let score = 0;
+          if (state.quiz.vibe && pkg.category === state.quiz.vibe) score += 3;
+          if (state.quiz.pace && pkg.pace === state.quiz.pace) score += 2;
+          if (state.quiz.tier && pkg.tier === state.quiz.tier) score += 2;
+          return { pkg, score };
+        })
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 2);
+
+        const container = document.getElementById('quiz-matches-grid');
+        container.innerHTML = scored
+          .map(({ pkg }) => {
+            const isSaved = state.savedIds.includes(pkg.id);
+            return `
+              <div class="bg-alabaster border border-hairline rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                <img
+                  src="${escapeHTML(pkg.image)}"
+                  alt="${escapeHTML(pkg.title)}"
+                  onerror="this.src='https://placehold.co/240x180/1E2D24/FAF8F5?text=Escape'"
+                  class="w-full sm:w-28 h-36 sm:h-28 rounded-xl object-cover shrink-0 bg-ivory"
+                />
+                <div class="flex-1 min-w-0">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">${escapeHTML(pkg.category)}</span>
+                  <h4 class="font-editorial text-xl font-semibold text-ink leading-snug">${escapeHTML(pkg.title)}</h4>
+                  <p class="text-xs text-mutedInk mt-0.5">${pkg.durationDays} Days &bull; From ${formatPrice(pkg.basePriceUSD)} / guest</p>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      data-quiz-view="${escapeHTML(pkg.id)}"
+                      class="quiz-view-btn px-3.5 py-1.5 rounded-full bg-ink hover:bg-terracotta text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      View Itinerary
+                    </button>
+                    <button
+                      type="button"
+                      data-quiz-save="${escapeHTML(pkg.id)}"
+                      class="quiz-save-btn px-3.5 py-1.5 rounded-full border border-hairline bg-white hover:border-terracotta text-xs font-semibold text-ink transition-colors cursor-pointer"
+                    >
+                      ${isSaved ? 'Saved ✓' : 'Save Escape'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('.quiz-view-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openItineraryModal(btn.dataset.quizView));
+        });
+        container.querySelectorAll('.quiz-save-btn').forEach((btn) => {
+          btn.addEventListener('click', () => toggleSavePackage(btn.dataset.quizSave));
+        });
+      }
+
+      // 5. Render Journal Stories & Modal Reader
+      function renderStoriesGrid() {
+        const grid = document.getElementById('stories-grid');
+        grid.innerHTML = STORIES.map(
+          (story) => `
+            <article class="bg-white border border-hairline rounded-3xl overflow-hidden shadow-editorial flex flex-col justify-between group">
+              <div>
+                <div class="h-48 w-full overflow-hidden bg-ivory">
+                  <img
+                    src="${escapeHTML(story.image)}"
+                    alt="${escapeHTML(story.title)}"
+                    loading="lazy"
+                    onerror="this.src='https://placehold.co/800x460/1E2D24/FAF8F5?text=Journal'"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center gap-2.5 text-xs text-mutedInk mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-ivory border border-hairline text-terracotta font-semibold">${escapeHTML(story.tag)}</span>
+                    <span>${escapeHTML(story.readTime)}</span>
+                  </div>
+                  <h3 class="font-editorial text-2xl font-semibold text-ink leading-snug group-hover:text-terracotta transition-colors">
+                    ${escapeHTML(story.title)}
+                  </h3>
+                  <p class="text-xs text-slateInk mt-2 leading-relaxed">
+                    ${escapeHTML(story.excerpt)}
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-2">
+                <button
+                  type="button"
+                  data-story-id="${escapeHTML(story.id)}"
+                  class="read-story-btn inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:text-terracotta transition-colors cursor-pointer"
+                >
+                  <span>Read Dispatch</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `
+        ).join('');
+
+        grid.querySelectorAll('.read-story-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openStoryModal(btn.dataset.storyId));
+        });
+
+        refreshIcons();
+      }
+
+      function openStoryModal(storyId) {
+        const story = STORIES.find((s) => s.id === storyId);
+        if (!story) return;
+
+        document.getElementById('story-modal-img').src = story.image;
+        document.getElementById('story-modal-img').alt = story.title;
+        document.getElementById('story-modal-tag').textContent = story.tag;
+        document.getElementById('story-modal-readtime').textContent = story.readTime;
+        document.getElementById('story-modal-title').textContent = story.title;
+        document.getElementById('story-modal-author').textContent = story.author;
+        document.getElementById('story-modal-body').innerHTML = story.paragraphs
+          .map((p) => `<p>${escapeHTML(p)}</p>`)
+          .join('');
+
+        document.getElementById('story-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+      }
+
+      function closeStoryModal() {
+        document.getElementById('story-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      // Bind All Event Listeners
+      function bindEvents() {
+        // Set current copyright year
+        const yearEl = document.getElementById('copyright-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        // Currency Switcher
+        document.querySelectorAll('.currency-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setCurrency(btn.dataset.currency));
+        });
+
+        // Mobile Navigation Drawer
+        const mobileDrawer = document.getElementById('mobile-nav-drawer');
+        document.getElementById('mobile-menu-open-btn').addEventListener('click', () => {
+          mobileDrawer.classList.remove('hidden');
+        });
+        document.getElementById('mobile-menu-close-btn').addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+        });
+        document.getElementById('mobile-nav-backdrop').addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+        });
+
+        // Hero Search & Filter Form
+        document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.searchQuery = document.getElementById('search-destination').value;
+          state.styleFilter = document.getElementById('filter-style').value;
+          state.durationFilter = document.getElementById('filter-duration').value;
+          state.travelersFilter = Math.max(1, Number(document.getElementById('filter-travelers').value) || 2);
+
+          renderPackagesGrid();
+          renderTripDrawer();
+          document.getElementById('journeys').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Category Tabs
+        document.querySelectorAll('.category-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            state.category = tab.dataset.category;
+            updateCategoryTabsUI();
+            renderPackagesGrid();
+          });
+        });
+
+        // Reset Filters
+        const resetFiltersAction = () => {
+          state.category = 'All';
+          state.searchQuery = '';
+          state.styleFilter = 'All';
+          state.durationFilter = 'Any';
+          document.getElementById('search-destination').value = '';
+          document.getElementById('filter-style').value = 'All';
+          document.getElementById('filter-duration').value = 'Any';
+          updateCategoryTabsUI();
+          renderPackagesGrid();
+        };
+        document.getElementById('reset-filters-btn').addEventListener('click', resetFiltersAction);
+        document.getElementById('empty-reset-btn').addEventListener('click', resetFiltersAction);
+
+        // Itinerary Modal Controls
+        document.getElementById('close-itinerary-modal').addEventListener('click', closeItineraryModal);
+        document.getElementById('itinerary-modal-backdrop').addEventListener('click', closeItineraryModal);
+
+        document.getElementById('modal-dec-travelers').addEventListener('click', () => {
+          const input = document.getElementById('modal-travelers-input');
+          input.value = String(Math.max(1, (Number(input.value) || 2) - 1));
+          updateModalPrice();
+        });
+        document.getElementById('modal-inc-travelers').addEventListener('click', () => {
+          const input = document.getElementById('modal-travelers-input');
+          input.value = String(Math.min(12, (Number(input.value) || 2) + 1));
+          updateModalPrice();
+        });
+        document.getElementById('modal-travelers-input').addEventListener('input', updateModalPrice);
+        document.querySelectorAll('input[name="suiteTier"]').forEach((radio) => {
+          radio.addEventListener('change', updateModalPrice);
+        });
+
+        document.getElementById('modal-save-toggle-btn').addEventListener('click', () => {
+          if (state.activeModalPackageId) {
+            toggleSavePackage(state.activeModalPackageId);
+          }
+        });
+
+        // Instant Booking Form Submission
+        document.getElementById('instant-booking-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pkg = PACKAGES.find((p) => p.id === state.activeModalPackageId);
+          if (!pkg) return;
+
+          const guestName = document.getElementById('booking-guest-name').value.trim();
+          const guestEmail = document.getElementById('booking-guest-email').value.trim();
+          const depDate = document.getElementById('booking-departure-date').value;
+          const travelers = Math.max(1, Number(document.getElementById('modal-travelers-input').value) || 2);
+          const tierRadio = document.querySelector('input[name="suiteTier"]:checked');
+          const tier = tierRadio ? tierRadio.value : 'Standard';
+          const totalUSD = calculateModalTotalUSD();
+          const formattedTotal = formatPrice(totalUSD);
+          const refCode = generateBookingRef();
+
+          const bookingRecord = {
+            ref: refCode,
+            packageId: pkg.id,
+            packageTitle: pkg.title,
+            guestName,
+            guestEmail,
+            date: depDate,
+            travelers,
+            tier,
+            formattedTotal
+          };
+
+          state.bookings.unshift(bookingRecord);
+          saveToStorage(STORAGE_KEYS.BOOKINGS, state.bookings);
+
+          document.getElementById('instant-booking-form').classList.add('hidden');
+          const confirmBox = document.getElementById('booking-confirmation-box');
+          confirmBox.classList.remove('hidden');
+          document.getElementById('booking-ref-code').textContent = `Ref: ${refCode}`;
+          document.getElementById('booking-confirm-summary').textContent =
+            `Held for ${guestName} (${travelers} guest(s), ${tier}) departing ${depDate}. Total estimate: ${formattedTotal}. Confirmation details sent to ${guestEmail}.`;
+
+          renderTripDrawer();
+          showToast(`Reservation ${refCode} confirmed!`, 'success');
+          refreshIcons();
+        });
+
+        // Story Modal Controls
+        document.getElementById('close-story-modal').addEventListener('click', closeStoryModal);
+        document.getElementById('story-modal-backdrop').addEventListener('click', closeStoryModal);
+
+        // Trip Drawer Controls
+        document.getElementById('open-trip-drawer-btn').addEventListener('click', openTripDrawer);
+        document.getElementById('footer-open-drawer-btn').addEventListener('click', openTripDrawer);
+        document.getElementById('close-trip-drawer').addEventListener('click', closeTripDrawer);
+        document.getElementById('trip-drawer-backdrop').addEventListener('click', closeTripDrawer);
+
+        document.getElementById('custom-trip-notes').addEventListener('input', (e) => {
+          state.notes = e.target.value;
+          saveToStorage(STORAGE_KEYS.NOTES, state.notes);
+        });
+
+        // Concierge Quote Form
+        document.getElementById('concierge-quote-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('quote-name').value.trim();
+          const email = document.getElementById('quote-email').value.trim();
+          const savedCount = state.savedIds.length;
+          const confirmBox = document.getElementById('quote-confirmation');
+          confirmBox.classList.remove('hidden');
+          confirmBox.innerHTML = `
+            <p class="font-semibold text-amberAccent">Concierge Request Received</p>
+            <p class="mt-1">Thank you, ${escapeHTML(name)}. Our atelier specialists are preparing a custom quote covering ${savedCount} saved voyage(s) and your trip notes, and will reach out to ${escapeHTML(email)}.</p>
+          `;
+          e.target.reset();
+          showToast('Custom concierge quote request sent!', 'success');
+        });
+
+        // Quiz Matcher Controls
+        document.querySelectorAll('.quiz-option-vibe').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.quiz.vibe = btn.dataset.quizVibe;
+            setQuizStep(2);
+          });
+        });
+        document.querySelectorAll('.quiz-option-pace').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.quiz.pace = btn.dataset.quizPace;
+            setQuizStep(3);
+          });
+        });
+        document.querySelectorAll('.quiz-option-tier').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.quiz.tier = btn.dataset.quizTier;
+            setQuizStep(4);
+            renderQuizMatches();
+          });
+        });
+        document.getElementById('quiz-back-1').addEventListener('click', () => setQuizStep(1));
+        document.getElementById('quiz-back-2').addEventListener('click', () => setQuizStep(2));
+        document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+          state.quiz = { vibe: null, pace: null, tier: null };
+          setQuizStep(1);
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const item = trigger.closest('.accordion-item');
+            const isOpen = item.dataset.open === 'true';
+            item.dataset.open = String(!isOpen);
+            trigger.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+
+        // Newsletter Form
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('newsletter-name').value.trim();
+          const email = document.getElementById('newsletter-email').value.trim();
+          document.getElementById('newsletter-confirmation').classList.remove('hidden');
+          document.getElementById('newsletter-confirm-detail').textContent =
+            `Welcome, ${name}. Seasonal dispatches will be delivered to ${email}.`;
+          e.target.reset();
+          showToast('Subscribed to VOYAGER // ATELIER dispatch.', 'success');
+        });
+
+        // Escape key closes open modals/drawers
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeItineraryModal();
+            closeStoryModal();
+            closeTripDrawer();
+            mobileDrawer.classList.add('hidden');
+          }
+        });
+      }
+
+      // Initialize Application
+      function init() {
+        bindEvents();
+        updateCategoryTabsUI();
+        updateSavedBadge();
+        setCurrency(state.currency);
+        renderStoriesGrid();
+        renderTripDrawer();
+        refreshIcons();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
